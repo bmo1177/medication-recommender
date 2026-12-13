@@ -50,6 +50,25 @@ def test_index_preserves_user_input(client):
     assert "unknown_xyz" in r.get_data(as_text=True)
 
 
+def test_api_predict_exempt_from_csrf_in_production_config():
+    # Regression: csrf.exempt("api_predict") never matched Flask-WTF's
+    # "main.api_predict" key, so the JSON API 400'd without a form token
+    # whenever CSRF was enabled (i.e. in production). The shared `client`
+    # fixture disables CSRF, which masked this — use a fresh app here.
+    from main import create_app
+
+    fresh = create_app()
+    assert fresh.config.get("WTF_CSRF_ENABLED", True) is not False
+    with fresh.test_client() as c:
+        r = c.post(
+            "/api/predict",
+            json={"symptoms": ["itching", "cough"]},
+        )
+        assert r.status_code == 200, r.get_data(as_text=True)
+        # The HTML form route must stay CSRF-protected.
+        assert c.post("/predict", data={"symptoms": "itching"}).status_code == 400
+
+
 def test_security_headers(client):
     for path in ["/", "/health", "/api/symptoms"]:
         r = client.get(path)

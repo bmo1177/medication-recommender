@@ -255,7 +255,9 @@ def create_app(config: Optional[Config] = None, kb: Optional[DiseaseKnowledgeBas
     app.config["SECRET_KEY"] = cfg.secret_key
 
     csrf = CSRFProtect(app)
-    csrf.exempt("api_predict")  # JSON API: no cookie form CSRF surface same as HTML
+    # NOTE: the JSON API view is exempted after its definition below via
+    # csrf.exempt(api_predict). Passing the bare string "api_predict" here
+    # would NOT match: Flask-WTF keys exemptions by "module.view_name".
 
     @app.after_request
     def _security_headers(resp):
@@ -412,6 +414,10 @@ def create_app(config: Optional[Config] = None, kb: Optional[DiseaseKnowledgeBas
             diet=rec_diet,
             workouts=workout_plan,
         )
+
+    # JSON API is stateless (no cookies/session), so it carries no form-CSRF
+    # surface; exempt the view function object (keys by "main.api_predict").
+    csrf.exempt(api_predict)
 
     @app.route("/about")
     def about():
