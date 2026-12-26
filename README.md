@@ -12,7 +12,7 @@
 [![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
 [![CI](https://img.shields.io/badge/CI-19_tests_passing-brightgreen?style=for-the-badge&logo=githubactions)](https://github.com/bmo1177/medication-recommender/actions)
 
-**[Quick Start](#-quick-start)** · **[JSON API](#-endpoints)** · **[How It Works](#️-how-it-works)** · **[Model Training](#-model-training)** · **[Deployment](#-deployment)** · **[Contributing](#-contributing)**
+**[Quick Start](#quick-start)** · **[JSON API](#endpoints)** · **[How It Works](#how-it-works)** · **[Model Training](#model-training)** · **[Deployment](#deployment)** · **[Contributing](#contributing)**
 
 </div>
 
@@ -20,25 +20,25 @@
 
 ## 📋 Table of Contents
 
-- [✨ Features](#-features)
-- [⚡ Try It](#-try-it)
-- [🖼️ Screenshots](#️-screenshots)
-- [⚙️ How It Works](#️-how-it-works)
-- [🧰 Tech Stack](#-tech-stack)
-- [🚀 Quick Start](#-quick-start)
-- [🔧 Configuration](#-configuration)
-- [☁️ Deployment](#-deployment)
-- [📁 Project Structure](#-project-structure)
-- [🔌 Endpoints](#-endpoints)
-- [📊 Datasets & Model](#-datasets--model)
-- [🧠 Model Training](#-model-training)
-- [🧪 Testing](#-testing)
-- [🛠 Troubleshooting](#-troubleshooting)
-- [🤝 Contributing](#-contributing)
-- [🗺️ Roadmap](#️-roadmap)
-- [⚠️ Disclaimer](#️-important-disclaimer)
-- [📄 License](#-license)
-- [👥 Authors](#-authors)
+- [✨ Features](#features)
+- [⚡ Try It](#try-it)
+- [🖼️ Screenshots](#screenshots)
+- [⚙️ How It Works](#how-it-works)
+- [🧰 Tech Stack](#tech-stack)
+- [🚀 Quick Start](#quick-start)
+- [🔧 Configuration](#configuration)
+- [☁️ Deployment](#deployment)
+- [📁 Project Structure](#project-structure)
+- [🔌 Endpoints](#endpoints)
+- [📊 Datasets & Model](#datasets--model)
+- [🧠 Model Training](#model-training)
+- [🧪 Testing](#testing)
+- [🛠 Troubleshooting](#troubleshooting)
+- [🤝 Contributing](#contributing)
+- [🗺️ Roadmap](#roadmap)
+- [⚠️ Disclaimer](#important-disclaimer)
+- [📄 License](#license)
+- [👥 Authors](#authors)
 
 ---
 
@@ -97,7 +97,7 @@ Real response (abridged, verified against a local run):
 
 > **Reading the confidence:** `0.069` is honest, not a bug. With only four symptoms the posterior over
 > 41 diseases is naturally diffuse, even though the model scores 1.0 on its synthetic holdout
-> (see [Limitations](#5-limitations--what-10-accuracy-really-means)). The UI shows it the same way
+> (see [Limitations](#6-limitations--what-10-accuracy-really-means)). The UI shows it the same way
 > and prompts for more symptoms rather than displaying a fake "100%".
 
 ---
@@ -239,7 +239,7 @@ dashboard (Railway/Render).
 ### Railway (recommended)
 
 Railway auto-detects the `Dockerfile` — it binds to `$PORT`, so no env vars are required
-(set `SECRET_KEY`; keep `DEBUG=false`, see [Configuration](#-configuration)).
+(set `SECRET_KEY`; keep `DEBUG=false`, see [Configuration](#configuration)).
 
 1. Go to [railway.app](https://railway.app) → **Login with GitHub**
 2. **+ New Project** → **Deploy from GitHub Repo** → `bmo1177/medication-recommender` → branch `main`
